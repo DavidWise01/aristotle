@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aristotle — the first system of valid inference</title>
+<meta name="description" content="LOGIKĒ II — Aristotle (384–322 BCE), the father of formal logic. Thales proved single truths; Aristotle built the first SYSTEM of valid inference — the syllogism — and named the three laws all reasoning obeys (identity, non-contradiction, excluded middle). A live syllogism machine: pick two premises, see whether the conclusion validly follows, and why, with an Euler diagram. His Organon ruled logic for two thousand years — until Frege showed it couldn't handle relations. David Lee Wise, two-layer honest.">
+<style>
+  :root{--bg:#0c0f17;--panel:#121622;--panel2:#19202f;--edge:#2a3346;--ink:#ede6d6;--dim:#b3ad9a;--faint:#7c7660;
+    --ochre:#d9b66a;--ochre2:#f0d79a;--proof:#5ad1ff;--proof2:#a7e6ff;--ok:#7fe0a0;--rose:#fb7185;--amber:#fbbf24;--ember:#fb923c;
+    --mono:'SFMono-Regular',ui-monospace,'Cascadia Code',Menlo,Consolas,monospace;--serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.58;background-image:radial-gradient(1100px 560px at 75% -10%,#1c2436 0%,transparent 55%),radial-gradient(900px 500px at 0% 100%,#14110a 0%,transparent 55%);}
+  .wrap{max-width:1000px;margin:0 auto;padding:44px 26px 90px}
+  header{border-bottom:1px solid var(--edge);padding-bottom:22px;margin-bottom:24px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--ochre);opacity:.95}
+  h1{font-family:Georgia,serif;font-size:38px;line-height:1.08;margin:.3em 0 .14em;font-weight:600}h1 em{color:var(--ochre2);font-style:italic}
+  .who{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em}
+  .sub{color:var(--dim);font-size:16px;max-width:74ch;margin-top:14px}.sub b{color:var(--ink)}
+  .verdicts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:22px 0}@media(max-width:720px){.verdicts{grid-template-columns:1fr}}
+  .vc{border:1px solid var(--edge);border-radius:11px;padding:13px 15px;border-top-width:3px;background:rgba(18,22,34,.6)}
+  .vc .badge{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em}
+  .vc.s{border-top-color:var(--ok)}.vc.s .badge{color:var(--ok)} .vc.m{border-top-color:var(--amber)}.vc.m .badge{color:var(--amber)} .vc.f{border-top-color:var(--ember)}.vc.f .badge{color:var(--ember)}
+  .vc p{font-size:12px;color:var(--dim);margin:6px 0 0;line-height:1.45}.vc p b{color:var(--ink)}
+  section{margin:36px 0}
+  h2{font-size:13px;font-family:var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ochre2);border-left:2px solid var(--ochre);padding-left:11px;margin:0 0 6px}
+  .lede{color:var(--dim);font-size:15px;margin:0 0 18px;max-width:80ch}
+  .panel{background:linear-gradient(180deg,var(--panel),#0a0d14);border:1px solid var(--edge);border-radius:14px;padding:20px;box-shadow:0 24px 60px -40px #000}
+  .controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:14px}
+  select{font-family:var(--mono);font-size:12.5px;background:#1a2030;color:var(--ink);border:1px solid var(--edge);border-radius:8px;padding:7px 9px}
+  canvas{display:block;width:100%;border-radius:10px;background:#080b12;border:1px solid var(--edge)}
+  .cap{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:7px}
+  .pgrid{display:grid;grid-template-columns:1fr .82fr;gap:22px}@media(max-width:820px){.pgrid{grid-template-columns:1fr}}
+  .syll{font-family:Georgia,serif;font-size:17px;line-height:1.7}
+  .syll .prem{color:var(--ink)}.syll .bar{border-top:1.5px solid var(--ochre);margin:8px 0;width:80%}
+  .syll .concl{font-weight:600}
+  .verd{font-family:var(--mono);font-size:15px;font-weight:700;padding:6px 14px;border-radius:8px;display:inline-block;margin-top:6px}
+  .verd.v{background:rgba(127,224,160,.16);color:var(--ok);border:1px solid #2f6f4a}.verd.x{background:rgba(251,113,133,.14);color:var(--rose);border:1px solid #5c1f2e}
+  .why{font-size:13px;color:var(--dim);margin-top:8px}
+  .laws{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}@media(max-width:680px){.laws{grid-template-columns:1fr}}
+  .law{border:1px solid var(--edge);border-radius:10px;padding:13px 15px;background:rgba(0,0,0,.14)}
+  .law b{color:var(--ochre2);font-family:var(--mono);font-size:11px;letter-spacing:.05em} .law .f{font-family:var(--mono);font-size:14px;color:var(--proof2);margin:6px 0} .law p{font-size:12.5px;color:var(--dim);margin:0}
+  .note{color:var(--dim);font-size:13.5px;border-left:2px solid var(--edge);padding-left:13px;margin:16px 0 0}.note b{color:var(--ink)}
+  footer{margin-top:44px;border-top:1px solid var(--edge);padding-top:18px;color:var(--faint);font-family:var(--mono);font-size:11px;line-height:1.7}
+  footer a,.bar2 a{color:var(--ochre)}.bar2{font-family:var(--mono);font-size:11.5px;margin-bottom:16px}.bar2 a{text-decoration:none;border-bottom:1px dotted #4a4126}
+  code{font-family:var(--mono);color:var(--ochre2);background:#15120a;padding:1px 5px;border-radius:5px}
+  blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--ochre);color:var(--ink);font-style:italic;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar2"><a href="https://davidwise01.github.io/ud0/">◄ UD0</a> &nbsp; <a href="https://davidwise01.github.io/thales-of-miletus/">← Thales</a> &nbsp; LOGIKĒ · II</div>
+<header>
+  <div class="kicker">LOGIKĒ · II · the first system of inference</div>
+  <h1>Aristotle</h1>
+  <div class="who">384 – 322 BCE · Stagira &amp; Athens · student of Plato, tutor of Alexander, founder of the Lyceum</div>
+  <div class="sub">Thales proved truths one at a time. Aristotle did something stranger and larger: he made <em>reasoning itself</em> the object of study. In the <em>Organon</em> he set down the first <b>system</b> of valid inference — the <b>syllogism</b> — a small machine of forms that, fed true premises in the right shape, can only output truth. He named the <b>three laws</b> every coherent thought obeys. For two thousand years, to study logic <em>was</em> to study Aristotle.</div>
+</header>
+<div class="verdicts">
+  <div class="vc s"><span class="badge">✓ STRONG</span><p><b>The syllogism &amp; the laws.</b> Valid syllogistic forms and the laws of identity, non-contradiction and excluded middle are <b>foundational and correct</b> — the bedrock of deductive reasoning for 2,000 years.</p></div>
+  <div class="vc m"><span class="badge">◐ LIMITED</span><p><b>Term logic only.</b> It reasons about <b>categories</b> ("all men…") but can't express <b>relations</b> ("every number has a successor") or nested quantifiers — a real ceiling, unseen for millennia.</p></div>
+  <div class="vc f"><span class="badge">◔ SUPERSEDED</span><p><b>Thought complete — wasn't.</b> Kant called it finished; <b>Frege (1879)</b> proved otherwise with predicate logic. And "Aristotelian authority" in physics actively held science back for centuries.</p></div>
+</div>
+
+<section>
+  <h2>I · The syllogism machine</h2>
+  <p class="lede">A syllogism has three terms — a <b>subject</b> S, a <b>predicate</b> P, and a <b>middle</b> M that links them — and three lines: two premises and a conclusion. The trick is that validity depends only on the <em>shape</em>, not the content: get the form right and the conclusion <em>cannot</em> be false if the premises are true. Pick the two premises below and the machine rules on whether the famous chain holds.</p>
+  <div class="panel">
+    <div class="controls">
+      <span class="mono" style="font-size:11px;color:var(--faint)">major:</span>
+      <select id="maj"><option value="A">All M are P</option><option value="E">No M are P</option><option value="I">Some M are P</option><option value="O">Some M are not P</option></select>
+      <span class="mono" style="font-size:11px;color:var(--faint)">minor:</span>
+      <select id="min"><option value="A">All S are M</option><option value="E">No S are M</option><option value="I">Some S are M</option><option value="O">Some S are not M</option></select>
+      <span class="mono" style="font-size:11px;color:var(--faint)">(M = men, P = mortal, S = Greeks)</span>
+    </div>
+    <div class="pgrid">
+      <div>
+        <div class="syll">
+          <div class="prem" id="p1">All men are mortal.</div>
+          <div class="prem" id="p2">All Greeks are men.</div>
+          <div class="bar"></div>
+          <div class="concl" id="cc">∴ All Greeks are mortal.</div>
+        </div>
+        <div class="verd v" id="verd">VALID — Barbara</div>
+        <div class="why" id="why">The middle term "men" links Greeks to mortality; the form guarantees the conclusion.</div>
+      </div>
+      <div><canvas id="euler" width="360" height="300"></canvas><div class="cap">an Euler diagram of the relationship the premises force (S, M, P as nested/overlapping sets)</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>II · The three laws of thought</h2>
+  <p class="lede">Beneath every syllogism sit three rules so basic they feel like nothing — until you try to think without them. Aristotle was the first to state them as <em>laws</em>.</p>
+  <div class="laws">
+    <div class="law"><b>IDENTITY</b><div class="f">A = A</div><p>A thing is what it is. Each term must hold its meaning steady through the argument.</p></div>
+    <div class="law"><b>NON-CONTRADICTION</b><div class="f">¬(A ∧ ¬A)</div><p>Nothing can both be and not be, in the same respect, at the same time. The one he called the firmest of all.</p></div>
+    <div class="law"><b>EXCLUDED MIDDLE</b><div class="f">A ∨ ¬A</div><p>Either a statement holds or its denial does — no third option. (Later logics would dare to question this one.)</p></div>
+  </div>
+  <blockquote>"It is the mark of an educated mind to be able to entertain a thought without accepting it." <span style="color:var(--faint);font-style:normal;font-size:12px">— Aristotle</span></blockquote>
+</section>
+
+<section>
+  <h2>III · The man, and the honest caveat</h2>
+  <p class="lede">Aristotle wrote on nearly everything — logic, physics, biology, the soul, ethics, politics, poetry — and largely founded each as a field. His logic was so complete-seeming that <b>Kant, twenty centuries later, declared it finished and perfect.</b> It was neither.</p>
+  <p class="note" style="border-color:var(--amber)"><b style="color:var(--amber)">Gate kept on.</b> The syllogism is <em>real and valid</em> — but it is <b>term logic</b>: it speaks only of whole categories. It cannot express a <em>relation</em> ("Alice is taller than Bob") or stack quantifiers ("for every number there is a larger one") — the sentences mathematics actually runs on. That ceiling stood, invisible, until <b>Gottlob Frege's predicate logic in 1879</b> blew the roof off. And the flip side of his genius: "the Philosopher's" authority in physics — heavier things fall faster, the heavens are perfect circles — became dogma that <em>delayed</em> science until Galileo. Father of logic, yes. Last word on it, no — and the lineage from here runs straight toward the man who finished what he started.</p>
+</section>
+
+<footer>
+  ARISTOTLE · LOGIKĒ II · two-layer honest<br>
+  syllogism validity computed live (figure-1 moods: Barbara AAA, Celarent EAE, Darii AII, Ferio EIO valid; others fail) · the three laws of thought · Organon dominated logic ~2,000 years<br>
+  ← <a href="https://davidwise01.github.io/thales-of-miletus/">Thales</a> · next → Euclid (the axiomatic method) · the Stoics · Leibniz · Boole · Frege · into the gate<br>
+  LOGIKĒ · the lineage of logical mathematics · governor David Lee Wise · CC-BY-ND-4.0
+</footer>
+</div>
+<script>
+"use strict";
+(function(){
+  const maj=document.getElementById('maj'),min=document.getElementById('min');
+  const Pmaj={A:'All men are mortal.',E:'No men are mortal.',I:'Some men are mortal.',O:'Some men are not mortal.'};
+  const Pmin={A:'All Greeks are men.',E:'No Greeks are men.',I:'Some Greeks are men.',O:'Some Greeks are not men.'};
+  // figure 1 (M-P, S-M -> S-P) validity table
+  const valid={A:{A:'A',I:'I'},E:{A:'E',I:'O'}};
+  const conclText={A:'∴ All Greeks are mortal.',E:'∴ No Greeks are mortal.',I:'∴ Some Greeks are mortal.',O:'∴ Some Greeks are not mortal.'};
+  const moodName={'AA':'Barbara','EA':'Celarent','AI':'Darii','EI':'Ferio'};
+  const cv=document.getElementById('euler'),g=cv.getContext('2d');
+  function fit(){const r=cv.getBoundingClientRect();const d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;g.setTransform(d,0,0,d,0,0);return{w:r.width,h:r.height};}
+  function drawEuler(m,n,c){const{w,h}=fit();g.clearRect(0,0,w,h);
+    const cx=w/2,cy=h/2;
+    // draw three labelled circles; arrangement hints the relation
+    function circ(x,y,r,col,lab){g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.fillStyle=col;g.font='13px Georgia';g.textAlign='center';g.fillText(lab,x,y-r-6);}
+    if(c){ // valid: show nested/overlap per mood
+      if(m==='A'&&n==='A'){ // Barbara: S ⊂ M ⊂ P
+        circ(cx,cy,82,'#5ad1ff','P');circ(cx-6,cy+10,54,'#d9b66a','M');circ(cx-10,cy+22,28,'#7fe0a0','S');
+        g.fillStyle='#7c7660';g.font='11px ui-monospace,monospace';g.fillText('S ⊂ M ⊂ P',cx,h-12);
+      } else if(m==='E'&&n==='A'){ // Celarent: S ⊂ M, M disjoint P
+        circ(cx-58,cy,46,'#d9b66a','M');circ(cx-66,cy+8,24,'#7fe0a0','S');circ(cx+58,cy,46,'#5ad1ff','P');
+        g.fillStyle='#7c7660';g.font='11px ui-monospace,monospace';g.fillText('S ⊂ M, M ∩ P = ∅',cx,h-12);
+      } else if(m==='A'&&n==='I'){ // Darii: some S in M ⊂ P
+        circ(cx+18,cy,72,'#5ad1ff','P');circ(cx+4,cy+6,46,'#d9b66a','M');circ(cx-58,cy,40,'#7fe0a0','S');
+        g.fillStyle='#7fe0a0';g.beginPath();g.arc(cx-26,cy,5,0,7);g.fill();
+        g.fillStyle='#7c7660';g.font='11px ui-monospace,monospace';g.fillText('some S is in M ⊂ P',cx,h-12);
+      } else { // Ferio: some S in M, M disjoint P
+        circ(cx-50,cy,46,'#d9b66a','M');circ(cx-92,cy,34,'#7fe0a0','S');circ(cx+60,cy,44,'#5ad1ff','P');
+        g.fillStyle='#7fe0a0';g.beginPath();g.arc(cx-58,cy,5,0,7);g.fill();
+        g.fillStyle='#7c7660';g.font='11px ui-monospace,monospace';g.fillText('some S in M, M ∩ P = ∅',cx,h-12);
+      }
+    } else { // invalid: three loose circles
+      circ(cx-56,cy-14,40,'#7fe0a0','S');circ(cx+10,cy-30,40,'#d9b66a','M');circ(cx+40,cy+30,40,'#5ad1ff','P');
+      g.fillStyle='#fb7185';g.font='12px ui-monospace,monospace';g.fillText('premises don’t force a conclusion',cx,h-12);
+    }
+  }
+  function update(){
+    const m=maj.value,n=min.value;
+    document.getElementById('p1').textContent=Pmaj[m];
+    document.getElementById('p2').textContent=Pmin[n];
+    const c=(valid[m]&&valid[m][n])||null;
+    const v=document.getElementById('verd'),why=document.getElementById('why'),cc=document.getElementById('cc');
+    if(c){cc.textContent=conclText[c];cc.style.color='#ede6d6';
+      const mn=moodName[m+n];v.className='verd v';v.textContent='VALID'+(mn?' — '+mn:'');
+      why.textContent='The middle term "men" links the ends; this form guarantees the conclusion for any true premises.';
+    } else {cc.textContent='∴ (no conclusion follows)';cc.style.color='#7c7660';
+      v.className='verd x';v.textContent='INVALID';
+      why.textContent='No valid conclusion is forced — the middle term fails to connect the ends in a truth-preserving way.';}
+    drawEuler(m,n,c);
+  }
+  maj.onchange=update;min.onchange=update;update();window.addEventListener('resize',update);
+})();
+</script>
+</body>
+</html>
