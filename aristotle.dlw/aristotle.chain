@@ -4,6 +4,6 @@ slug  : aristotle
 seal  : 07f56581eda6d3f7ecbf657c1653f4bf454e9f83e8a1da8621ae4a0601bace43
 prev  : e19850f30105a73b84774d71927d437d6f65303f0e02f5c3c58715c1c9837adf
 link  : 0b17751b3b81d900e9e783088d084652dd25907e774fc764262178ce4435856c
-head  : 3447d3a0533aaf1e29a8bdc67a9774884fb3ae9dbc8a17064b7a008ca3c4ec90
+head  : 13f9ace173ef2e60af38912ba329b4afcb5a38b84a0e4495e8d30327f8c99cc2
 
 — the tether: link = sha256(index|slug|seal|prev). the chain head commits to the whole corpus.
